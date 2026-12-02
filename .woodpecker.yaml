@@ -10,4 +10,7 @@ steps:
       - uv sync --frozen --extra dev
       - uv run pytest -q
 when:
-  event: [push, pull_request, manual]
+  - event: pull_request
+  - event: push
+    branch: ${CI_REPO_DEFAULT_BRANCH}
+  - event: manual
